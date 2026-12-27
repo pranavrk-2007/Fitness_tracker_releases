@@ -1,7 +1,7 @@
 {
   "versionCode": 3,
   "versionName": "2.1.0",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/latest",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v2.1.0/Fitness_Tracker_v2.1.0.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
   "changelog": "Smoother GPS tracking, cleaner speed display, and subtle update alerts.",
   "publishedAt": "2026-12-27"
