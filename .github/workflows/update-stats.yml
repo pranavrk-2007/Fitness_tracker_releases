@@ -1,0 +1,60 @@
+name: Update Download Stats
+
+on:
+  release:
+    types: [published, edited, deleted]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch release download counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RAW=$(gh api "repos/${{ github.repository }}/releases")
+          UPDATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          echo "$RAW" | jq --arg updatedAt "$UPDATED_AT" '
+            [
+              .[] |
+              (
+                ([.assets[] | select(.name | ascii_downcase | endswith(".apk"))]) as $apks |
+                (if ($apks | length) > 0 then $apks else .assets end) as $target |
+                {
+                  tag: .tag_name,
+                  name: (.name // .tag_name),
+                  downloads: ($target | map(.download_count // 0) | add // 0),
+                  size: ($target[0].size // 0),
+                  publishedAt: (.published_at // "")
+                }
+              )
+            ] as $releases |
+            {
+              totalDownloads: ($releases | map(.downloads) | add // 0),
+              updatedAt: $updatedAt,
+              releases: $releases
+            }
+          ' > downloads.new.json
+
+          if [ -f downloads.json ] && \
+             [ "$(jq -c '{totalDownloads, releases}' downloads.json)" = "$(jq -c '{totalDownloads, releases}' downloads.new.json)" ]; then
+            echo "No download count change; skipping commit."
+            rm -f downloads.new.json
+            exit 0
+          fi
+
+          mv downloads.new.json downloads.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads.json
+          git commit -m "Update download stats snapshot"
+          git push
