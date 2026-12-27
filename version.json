@@ -1,0 +1,8 @@
+{
+  "versionCode": 3,
+  "versionName": "2.1.0",
+  "apkUrl": "https://github.com/vv2969pranav-netizen/Fitness_tracker_releases/releases/latest",
+  "pageUrl": "https://vv2969pranav-netizen.github.io/Fitness_tracker_releases/",
+  "changelog": "m/min pace (0 when stopped), GPS Kalman drift fix, smoother elevation gain, ambient dark UI & in-app update banner.",
+  "publishedAt": "2026-12-27"
+}
