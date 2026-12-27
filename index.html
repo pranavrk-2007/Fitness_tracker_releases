@@ -201,23 +201,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .dl-count {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--text-2);
-  }
-
-  .dl-count::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: #3E9E6E;
-    display: inline-block;
-  }
-
-  /* Compact Install Section */
+/* Compact Install Section */
   .install {
     padding: 68px 0 64px;
     background: var(--black);
@@ -336,7 +320,7 @@
             <a class="btn btn-ghost" href="#install">How to install</a>
           </div>
           <div class="subtle-note">
-            Free for Android 8.0 and newer<span id="hero-downloads-sep" hidden> · </span><a id="hero-downloads" class="dl-count" href="./stats.html" hidden></a>
+            Free for Android 8.0 and newer
           </div>
         </div>
       </div>
@@ -415,7 +399,7 @@
 
   <footer>
     <div class="wrap">
-      Fitness Tracker · Made for private training · <a href="./stats.html">Downloads</a>
+      Fitness Tracker · Made for private training
     </div>
   </footer>
 
@@ -438,37 +422,6 @@
       })
       .catch(() => {});
 
-    function showTotalDownloads(count) {
-      if (typeof count !== 'number' || !isFinite(count) || count < 0) return;
-      const el = document.getElementById('hero-downloads');
-      const sep = document.getElementById('hero-downloads-sep');
-      if (!el || !sep) return;
-      el.textContent = `${count.toLocaleString()} ${count === 1 ? 'download' : 'downloads'}`;
-      el.hidden = false;
-      sep.hidden = false;
-    }
-
-    fetch('https://api.github.com/repos/pranavrk-2007/Fitness_tracker_releases/releases', { cache: 'no-store' })
-      .then(r => r.ok ? r.json() : Promise.reject(new Error('api')))
-      .then(releases => {
-        if (!Array.isArray(releases)) return;
-        const total = releases.reduce((sum, rel) => {
-          const apks = (rel.assets || []).filter(a => a.name && a.name.toLowerCase().endsWith('.apk'));
-          const target = apks.length ? apks : (rel.assets || []);
-          return sum + target.reduce((s, a) => s + (Number(a.download_count) || 0), 0);
-        }, 0);
-        showTotalDownloads(total);
-      })
-      .catch(() => {
-        fetch('./downloads.json', { cache: 'no-store' })
-          .then(r => r.ok ? r.json() : null)
-          .then(snap => {
-            if (snap && typeof snap.totalDownloads === 'number') {
-              showTotalDownloads(snap.totalDownloads);
-            }
-          })
-          .catch(() => {});
-      });
   </script>
 </body>
 </html>
