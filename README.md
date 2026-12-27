@@ -1,9 +1,15 @@
 # Fitness Tracker — Releases & Download Page
 
-Public download site and release manifest for **Fitness Tracker** (Android, 100% offline-first).
+Public download website and release feed for **Fitness Tracker** (Android 8.0+, 100% offline-first, no account required).
 
 - **Download Page:** https://pranavrk-2007.github.io/Fitness_tracker_releases/
 - **Latest APK:** https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/latest
-- **Update Feed:** `version.json` (checked by the app to notify users of new releases)
+- **Current Release:** `v2.1.0` (`versionCode 3`)
 
-> Source code is kept in a separate private repository. This repository contains only the public download page, `version.json`, and release APK binaries.
+## How This Repo Works
+
+- **`index.html` & `assets/`** — Responsive dark-charcoal/copper download page hosted via GitHub Pages (mobile-tuned gradual black fade overlays and compact spacing).
+- **`version.json`** — Machine-readable manifest (`versionCode`, `versionName`, `apkUrl`, `pageUrl`, `changelog`, `publishedAt`) read by both the download page and the Android app's in-app update banner.
+- **GitHub Releases** — Hosts signed direct `.apk` binaries (`Fitness_Tracker_v<version>.apk`) published automatically by the private source repo's GitHub Actions workflow.
+
+> Source code is maintained in a separate private repository. This repository contains only the public download website, `version.json`, and release APK binaries.
