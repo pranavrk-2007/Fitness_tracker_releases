@@ -3,33 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Fitness Tracker — Download for Android</title>
-<meta name="description" content="Offline-first native Android fitness tracker. Strength training, GPS cardio, body metrics, and private progress photos. No account required." />
+<title>Fitness Tracker</title>
+<meta name="description" content="A private, effortless fitness app for Android. Workouts, runs, and progress — all on your phone." />
 <style>
   :root {
-    --bg: #0C0E12;
-    --surface: #151921;
-    --surface-raised: #1D222D;
-    --border: rgba(255, 255, 255, 0.08);
-    --text: #F2F4F8;
-    --text-2: #9FA8B8;
-    --text-3: #6C7687;
+    --black: #000000;
+    --surface: #0D0E10;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #F5F6F8;
+    --text-2: #A6AAB3;
+    --text-3: #6E727C;
     --accent: #A34E18;
-    --accent-bright: #C96B2E;
-    --accent-soft: rgba(163, 78, 24, 0.16);
-    --good: #3E9E6E;
-    --good-soft: rgba(62, 158, 110, 0.14);
+    --accent-hover: #C26023;
   }
 
   * { box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; background: var(--black); }
 
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--black);
     color: var(--text);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.5;
@@ -38,28 +31,27 @@
 
   a { color: inherit; text-decoration: none; }
 
-  .container {
-    max-width: 1080px;
+  .wrap {
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 0 22px;
+    padding: 0 28px;
   }
 
-  /* Nav */
-  .nav {
-    position: sticky;
+  /* Minimal floating header */
+  header {
+    position: fixed;
     top: 0;
-    z-index: 20;
-    background: rgba(12, 14, 18, 0.82);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+    padding: 20px 0;
   }
 
-  .nav-inner {
-    height: 64px;
+  .nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
   }
 
   .brand {
@@ -67,427 +59,333 @@
     align-items: center;
     gap: 10px;
     font-weight: 700;
-    letter-spacing: -0.02em;
     font-size: 16px;
+    letter-spacing: -0.02em;
   }
 
-  .brand-mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 10px;
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
     background: var(--accent);
-    display: grid;
-    place-items: center;
   }
 
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 14px;
-    color: var(--text-2);
-    font-weight: 500;
-  }
-
-  .nav-links a:hover { color: var(--text); }
-
-  @media (max-width: 640px) {
-    .nav-links .hide-sm { display: none; }
-  }
-
-  /* Hero */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border);
-    padding: 76px 0 84px;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(90deg, rgba(12, 14, 18, 0.96) 0%, rgba(12, 14, 18, 0.84) 48%, rgba(12, 14, 18, 0.42) 100%),
-      linear-gradient(180deg, rgba(12, 14, 18, 0.35) 0%, rgba(12, 14, 18, 0.88) 100%),
-      url('./assets/hero.jpg');
-    background-size: cover;
-    background-position: right center;
-    z-index: 0;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 600px;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    border: 1px solid rgba(201, 107, 46, 0.35);
-    color: #E79B68;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin-bottom: 20px;
-  }
-
-  .badge-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: var(--good);
-  }
-
-  h1 {
-    margin: 0 0 16px;
-    font-size: clamp(36px, 6vw, 56px);
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-    font-weight: 800;
-  }
-
-  .hero p {
-    margin: 0 0 30px;
-    font-size: 17px;
-    color: var(--text-2);
-    max-width: 520px;
-  }
-
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-  }
-
+  /* Oval buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
     border-radius: 999px;
-    padding: 14px 26px;
+    padding: 15px 30px;
     font-size: 15px;
     font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: background 0.18s ease, transform 0.12s ease;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
   }
-
   .btn:active { transform: scale(0.97); }
 
   .btn-primary {
     background: var(--accent);
     color: #FFFFFF;
   }
-  .btn-primary:hover { background: var(--accent-bright); }
+  .btn-primary:hover { background: var(--accent-hover); }
 
-  .btn-secondary {
-    background: rgba(255, 255, 255, 0.06);
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
     border-color: var(--border);
     color: var(--text);
   }
-  .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
 
-  .meta-line {
-    margin-top: 18px;
+  .btn-sm {
+    padding: 10px 22px;
     font-size: 13px;
-    color: var(--text-3);
-    font-variant-numeric: tabular-nums;
   }
 
-  /* Sections */
-  section {
-    padding: 64px 0;
+  /* Full-bleed photographic bands fading smoothly to pure black */
+  .band {
+    position: relative;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 120px 0;
   }
 
-  .section-head {
-    margin-bottom: 28px;
+  .band-hero {
+    min-height: 94vh;
+    padding-top: 150px;
   }
 
-  .section-eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+  .band-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+  }
+
+  .fade-hero {
+    background-image:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 0.20) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 68%, #000000 100%),
+      url('./assets/hero.jpg');
+    background-position: right center;
+  }
+
+  .fade-right {
+    background-image:
+      linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.88) 38%, rgba(0, 0, 0, 0.12) 100%),
+      linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 78%, #000000 100%);
+  }
+
+  .fade-left {
+    background-image:
+      linear-gradient(270deg, #000000 0%, rgba(0, 0, 0, 0.88) 38%, rgba(0, 0, 0, 0.12) 100%),
+      linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 78%, #000000 100%);
+  }
+
+  .band-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+  }
+
+  .band-content.align-right {
+    margin-left: auto;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #E79B68;
-    margin-bottom: 8px;
+    color: #E08F5A;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    margin: 0 0 22px;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 800;
   }
 
   h2 {
-    margin: 0 0 8px;
-    font-size: 28px;
-    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 700;
   }
 
-  .section-sub {
-    margin: 0;
+  .lead {
+    margin: 0 0 38px;
+    font-size: clamp(16px, 2vw, 19px);
     color: var(--text-2);
-    font-size: 15px;
+    max-width: 440px;
   }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  @media (max-width: 780px) {
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    .hero { padding: 54px 0 60px; }
-    .hero-bg {
-      background-image:
-        linear-gradient(180deg, rgba(12, 14, 18, 0.78) 0%, rgba(12, 14, 18, 0.94) 100%),
-        url('./assets/hero.jpg');
-      background-position: 75% center;
-    }
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 24px;
-  }
-
-  .card-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    background: var(--accent-soft);
-    color: #E79B68;
-    display: grid;
-    place-items: center;
-    margin-bottom: 16px;
-  }
-
-  .card h3 {
-    margin: 0 0 8px;
-    font-size: 17px;
-    letter-spacing: -0.01em;
-  }
-
-  .card p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--text-2);
-  }
-
-  /* Release Notes Card */
-  .release-card {
-    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-raised) 100%);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 28px;
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 14px;
     align-items: center;
-    justify-content: space-between;
   }
 
-  .release-info { max-width: 620px; }
+  .subtle-note {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--text-3);
+  }
 
-  .pill-good {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: var(--good-soft);
-    color: var(--good);
-    margin-bottom: 10px;
+  /* Spacious Install Section */
+  .install {
+    padding: 130px 0 120px;
+    background: var(--black);
+    text-align: center;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    margin: 64px 0 68px;
+    text-align: left;
   }
 
   .step-num {
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
     font-size: 13px;
     font-weight: 700;
-    margin-bottom: 12px;
+    color: #E08F5A;
+    margin-bottom: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .step h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  .install-tip {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-3);
   }
 
   footer {
     border-top: 1px solid var(--border);
-    padding: 28px 0 44px;
-    color: var(--text-3);
+    padding: 36px 0 48px;
+    text-align: center;
     font-size: 13px;
+    color: var(--text-3);
   }
 
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+  @media (max-width: 780px) {
+    .band {
+      min-height: 70vh;
+      align-items: flex-end;
+      padding: 100px 0 72px;
+    }
+    .band-hero {
+      min-height: 88vh;
+      align-items: flex-end;
+      padding-bottom: 76px;
+    }
+    .fade-hero {
+      background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.78) 58%, #000000 100%),
+        url('./assets/hero.jpg');
+      background-position: 78% center;
+    }
+    .fade-right, .fade-left {
+      background-image:
+        linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.15) 30%, rgba(0, 0, 0, 0.85) 70%, #000000 100%);
+    }
+    .band-content.align-right { margin-left: 0; }
+    .steps { grid-template-columns: 1fr; gap: 36px; margin: 48px 0 52px; }
+    .install { padding: 90px 0; }
   }
 </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
+  <header>
+    <div class="wrap nav">
       <a class="brand" href="#">
-        <span class="brand-mark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12h4l3-7 4 14 3-7h4"/>
-          </svg>
-        </span>
+        <span class="brand-dot"></span>
         <span>Fitness Tracker</span>
       </a>
-      <nav class="nav-links">
-        <a class="hide-sm" href="#features">Features</a>
-        <a class="hide-sm" href="#install">How to Install</a>
-        <a href="#latest" class="btn btn-primary" style="padding: 8px 18px; font-size: 13px;">Get APK</a>
-      </nav>
+      <a id="nav-download" class="btn btn-primary btn-sm" href="https://github.com/vv2969pranav-netizen/Fitness_tracker_releases/releases/latest">
+        Download
+      </a>
     </div>
   </header>
 
   <main>
-    <div class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-content">
-          <div class="badge">
-            <span class="badge-dot"></span>
-            <span id="hero-version">v2.1.0 · Android 8.0+</span>
-          </div>
-          <h1>Train offline.<br/>Own your data.</h1>
-          <p>A clean, private Android tracker for strength workouts, GPS cardio, body metrics, and progress photos. Zero accounts, zero ads, zero tracking.</p>
-          <div class="cta-row">
+    <!-- Hero -->
+    <section class="band band-hero">
+      <div class="band-bg fade-hero" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="band-content">
+          <div id="hero-version" class="eyebrow">Android · v2.1.0</div>
+          <h1>Train private.<br/>Move stronger.</h1>
+          <p class="lead">Workouts, runs, and progress — kept simply on your phone. No account. No ads.</p>
+          <div class="actions">
             <a id="hero-download" class="btn btn-primary" href="https://github.com/vv2969pranav-netizen/Fitness_tracker_releases/releases/latest">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-              </svg>
               Download APK
             </a>
-            <a class="btn btn-secondary" href="#install">Install guide</a>
+            <a class="btn btn-ghost" href="#install">How to install</a>
           </div>
-          <div id="hero-meta" class="meta-line">Native Kotlin · Jetpack Compose · 100% On-Device SQLite</div>
-        </div>
-      </div>
-    </div>
-
-    <section id="features">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-eyebrow">Built for real training</div>
-          <h2>Everything you need, nothing in the way</h2>
-          <p class="section-sub">Beginner-friendly from day one with starter routines, form cues, and smart progression tools.</p>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
-              </svg>
-            </div>
-            <h3>Smarter Strength Logging</h3>
-            <p>Pre-loaded Full Body &amp; Push/Pull/Legs routines, 80 offline exercises with vector muscle diagrams, progressive overload hints, barbell plate calculator, supersets, W/D/F set tags, and PR tracking.</p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 17h4l3-7 4 9 3-5h4"/>
-              </svg>
-            </div>
-            <h3>Calibrated GPS Cardio</h3>
-            <p>Foreground route tracking on OpenStreetMap with Kalman jitter smoothing, stationary drift filtering, m/min speed readout (0 when stopped), smoothed elevation gain, and per-km splits.</p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
-              </svg>
-            </div>
-            <h3>Body Metrics &amp; Private Photos</h3>
-            <p>Track weight trends and body measurements alongside app-private progress photos that never clutter your phone's Gallery, with side-by-side comparison.</p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 15v-3M12 15V9M16 15v-5"/>
-              </svg>
-            </div>
-            <h3>Home Widget &amp; Auto-Updates</h3>
-            <p>Track your weekly goal ring right from your Android home screen, start workouts in one tap, and get notified automatically inside the app whenever a new APK is posted here.</p>
-          </div>
+          <div class="subtle-note">Free for Android 8.0 and newer</div>
         </div>
       </div>
     </section>
 
-    <section id="latest" style="padding-top: 12px;">
-      <div class="container">
-        <div class="release-card">
-          <div class="release-info">
-            <div class="pill-good">Latest Release</div>
-            <h2 id="release-title" style="margin-bottom: 8px;">Fitness Tracker v2.1.0</h2>
-            <p id="release-notes" style="margin: 0; color: var(--text-2); font-size: 15px;">
-              m/min pace (0 when stopped), GPS Kalman drift fix, smoother elevation gain, ambient dark UI &amp; in-app update banner.
-            </p>
-            <div id="release-date" class="meta-line">Updated 2026-12-27 · Direct APK · No login required</div>
-          </div>
-          <a id="release-download" class="btn btn-primary" href="https://github.com/vv2969pranav-netizen/Fitness_tracker_releases/releases/latest">
-            Download Latest APK
-          </a>
+    <!-- Strength -->
+    <section class="band">
+      <div class="band-bg" style="background-image: url('./assets/strength.jpg'); background-position: center;" aria-hidden="true"></div>
+      <div class="band-bg fade-right" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="band-content">
+          <div class="eyebrow">Strength</div>
+          <h2>Lift smarter.</h2>
+          <p class="lead">Ready-made beginner plans, clear form tips, automatic weight suggestions, and a quick plate calculator.</p>
         </div>
       </div>
     </section>
 
-    <section id="install" style="padding-top: 12px;">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-eyebrow">Quick Setup</div>
-          <h2>Install in 3 steps</h2>
+    <!-- Running -->
+    <section class="band">
+      <div class="band-bg" style="background-image: url('./assets/running.jpg'); background-position: 65% center;" aria-hidden="true"></div>
+      <div class="band-bg fade-left" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="band-content align-right">
+          <div class="eyebrow">Running &amp; Cardio</div>
+          <h2>Every step, steady.</h2>
+          <p class="lead">See your route, live speed, distance, and climb — clean and quiet even while you rest.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body & Progress -->
+    <section class="band">
+      <div class="band-bg" style="background-image: url('./assets/progress.jpg'); background-position: center;" aria-hidden="true"></div>
+      <div class="band-bg fade-right" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="band-content">
+          <div class="eyebrow">Progress</div>
+          <h2>Yours alone.</h2>
+          <p class="lead">Track body weight, measurements, and private progress photos that stay off your phone's gallery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" class="install">
+      <div class="wrap">
+        <div class="eyebrow">Get Started</div>
+        <h2>Install in seconds.</h2>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Download</h3>
+            <p>Tap the button below to save the Android app file to your phone.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Install</h3>
+            <p>Open the downloaded file and allow installs from your browser once if asked.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Train</h3>
+            <p>Open the app, set your weekly goal, and start your first session.</p>
+          </div>
         </div>
 
-        <div class="grid-3">
-          <div class="card">
-            <div class="step-num">1</div>
-            <h3>Download the APK</h3>
-            <p>Tap <strong>Download APK</strong> above on your Android phone (Android 8.0 or newer).</p>
-          </div>
-          <div class="card">
-            <div class="step-num">2</div>
-            <h3>Allow &amp; Install</h3>
-            <p>Open the downloaded <code>.apk</code> file. If prompted, enable <em>Install unknown apps</em> for your browser once.</p>
-          </div>
-          <div class="card">
-            <div class="step-num">3</div>
-            <h3>Get Future Updates</h3>
-            <p>The app checks this page automatically and shows a banner whenever a newer version is ready. <em>(If an old test build refuses to update, uninstall it once before installing.)</em></p>
-          </div>
-        </div>
+        <a id="footer-download" class="btn btn-primary" href="https://github.com/vv2969pranav-netizen/Fitness_tracker_releases/releases/latest">
+          Download Fitness Tracker
+        </a>
+        <div id="update-note" class="install-tip">If an older test copy won't update, remove it once before installing.</div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>Fitness Tracker · Offline-first Android app</span>
-      <a href="./version.json" style="color: var(--text-2);">version.json</a>
-    </div>
+    <div class="wrap">Fitness Tracker · Made for private training</div>
   </footer>
 
   <script>
@@ -495,20 +393,16 @@
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (!data) return;
-        const v = data.versionName || '2.1.0';
-        const hv = document.getElementById('hero-version');
-        const rt = document.getElementById('release-title');
-        const rn = document.getElementById('release-notes');
-        const rd = document.getElementById('release-date');
-        const hd = document.getElementById('hero-download');
-        const rdl = document.getElementById('release-download');
-        if (hv) hv.textContent = `v${v} · Android 8.0+`;
-        if (rt) rt.textContent = `Fitness Tracker v${v}`;
-        if (rn && data.changelog) rn.textContent = data.changelog;
-        if (rd && data.publishedAt) rd.textContent = `Updated ${data.publishedAt} · Direct APK · No login required`;
+        const v = data.versionName;
+        if (v) {
+          const hv = document.getElementById('hero-version');
+          if (hv) hv.textContent = `Android · v${v}`;
+        }
         if (data.apkUrl) {
-          if (hd) hd.href = data.apkUrl;
-          if (rdl) rdl.href = data.apkUrl;
+          ['nav-download', 'hero-download', 'footer-download'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.href = data.apkUrl;
+          });
         }
       })
       .catch(() => {});
