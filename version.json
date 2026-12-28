@@ -3,6 +3,6 @@
   "versionName": "3.2.0",
   "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.0/Fitness_Tracker_v3.2.0.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "Pinned update banner at top of Today, real-effort XP (0 XP for empty 0-set workouts; base + sets + volume + PR bonuses), rotating bonus quests, custom daily/weekly quests (capped at 100 XP), split weekly Workout & Cardio (distance or avg pace) goals, theme-responsive Streak Calendar (Workout / Cardio / Both mixed colors), and global streak pill + Settings header on all 5 tabs.",
+  "changelog": "Stability & polish update fixing all 12 reported issues: GPS auto-pause/auto-resume, reduced GPS memory & route copying, reliable boot-safe daily streak reminders, shared uncapped GamificationRepository (no midnight XP drop), safer backup/restore with Room refresh, custom exercise history protection, and optional APK SHA-256 verification.",
   "publishedAt": "2026-12-28"
 }
