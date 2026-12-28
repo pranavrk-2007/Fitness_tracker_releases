@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "2.1.0",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v2.1.0/Fitness_Tracker_v2.1.0.apk",
+  "versionCode": 4,
+  "versionName": "3.0.0",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.0.0/Fitness_Tracker_v3.0.0.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "Smoother GPS tracking, cleaner speed display, and subtle update alerts.",
-  "publishedAt": "2026-12-27"
+  "changelog": "New olive-lime UI, XP levels, daily streaks, Active Quests, Health Connect sync, direct in-app updates, and smoother GPS tracking.",
+  "publishedAt": "2026-12-28"
 }
