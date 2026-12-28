@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "3.2.0",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.0/Fitness_Tracker_v3.2.0.apk",
+  "versionCode": 7,
+  "versionName": "3.2.1",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.1/Fitness_Tracker_v3.2.1.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "Stability & polish update fixing all 12 reported issues: GPS auto-pause/auto-resume, reduced GPS memory & route copying, reliable boot-safe daily streak reminders, shared uncapped GamificationRepository (no midnight XP drop), safer backup/restore with Room refresh, custom exercise history protection, and optional APK SHA-256 verification.",
+  "changelog": "v3.2.1 stability update fixing all 12 reported issues: GPS auto-pause/auto-resume, reduced GPS memory & route copying, boot-safe daily streak reminders, shared uncapped GamificationRepository (no midnight XP drop), safer backup/restore with Room refresh, custom exercise history protection, and optional APK SHA-256 verification.",
   "publishedAt": "2026-12-28"
 }
