@@ -1,8 +1,8 @@
 {
-  "versionCode": 5,
-  "versionName": "3.1.0",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.1.0/Fitness_Tracker_v3.1.0.apk",
+  "versionCode": 6,
+  "versionName": "3.2.0",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.0/Fitness_Tracker_v3.2.0.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "New Burnt Orange default theme + 5-color accent picker, Level/XP progress bar & weekly Rest-Day Streak Shield, post-workout XP breakdown & level-up badge, GPS auto-pause, local daily streak reminders, one-tap JSON backup & restore, redesigned Health Connect settings (fixed Manage permissions), and simplified version-only footer.",
+  "changelog": "Pinned update banner at top of Today, real-effort XP (0 XP for empty 0-set workouts; base + sets + volume + PR bonuses), rotating bonus quests, custom daily/weekly quests (capped at 100 XP), split weekly Workout & Cardio (distance or avg pace) goals, theme-responsive Streak Calendar (Workout / Cardio / Both mixed colors), and global streak pill + Settings header on all 5 tabs.",
   "publishedAt": "2026-12-28"
 }
