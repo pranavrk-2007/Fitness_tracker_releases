@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "3.2.2",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.2/Fitness_Tracker_v3.2.2.apk",
+  "versionCode": 9,
+  "versionName": "3.2.3",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.3/Fitness_Tracker_v3.2.3.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "v3.2.2: Redesigned Train, Cardio, and Body screens with cleaner cards and pills. Added Personal Records trophy screen, shareable Weekly/Monthly recap card, CSV export in Settings, device lock for progress photos, custom barbell weight & plate inventory, live auto-pause indicator on active runs, and oval rest timer pills.",
+  "changelog": "v3.2.3: Easier progress photo tagging (remembers active angle tab, 1-tap Take photo/Gallery, and Front/Side/Back pills on every photo). Equalized side-by-side card heights across Today, Train, Metrics, Personal Records, and Workout Summary.",
   "publishedAt": "2026-12-29"
 }
