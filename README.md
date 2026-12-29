@@ -4,17 +4,13 @@ Public download website and release feed for **Fitness Tracker** (Android 8.0+, 
 
 - **Download Page:** https://pranavrk-2007.github.io/Fitness_tracker_releases/
 - **Latest APK:** https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/latest
-- **Current Release:** `v3.2.2` (`versionCode 8`)
+- **Current Release:** `v3.2.3` (`versionCode 9`)
 
-## What's New in v3.2.2
+## What's New in v3.2.3
 
-- Redesigned **Train**, **Cardio**, and **Body** screens with cleaner rounded cards and oval pill buttons.
-- **Personal Records Trophy Screen** (best estimated 1RM lifts, longest run, fastest pace).
-- **Weekly / Monthly Recap Card** with one-tap share.
-- **CSV Export** in Settings for spreadsheets.
-- Optional **PIN / biometric lock** for progress photos.
-- **Custom barbell weight & plate inventory** in the plate calculator.
-- **Live auto-pause indicator pill** on active runs and oval **Rest Timer** quick controls (`-15s` / `+15s` / `Skip`).
+- **Easier progress photos:** 1-tap **Take photo** and **Gallery** buttons that remember your active angle tab instead of always defaulting to **Front**.
+- **Re-tag any photo:** Tap any new or existing progress photo to switch between **Front**, **Side**, and **Back** in 1 tap.
+- **Even card layouts:** Side-by-side stat and quick-action cards across **Today**, **Train**, **Metrics**, **Personal Records**, and **Workout Summary** now match heights cleanly.
 
 ## How This Repo Works
 
