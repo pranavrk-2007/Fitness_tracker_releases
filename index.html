@@ -422,6 +422,39 @@
       })
       .catch(() => {});
 
+    // Silent visitor counting (no numbers displayed on the page).
+    (() => {
+      if (location.hostname !== 'pranavrk-2007.github.io') return;
+      if (navigator.webdriver) return;
+      if (/bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit|whatsapp|telegrambot/i.test(navigator.userAgent || '')) return;
+
+      const base = 'https://abacus.jasoncameron.dev/hit/pranavrk-ft-1b5f1fe4e20b';
+      const ping = (key) => fetch(`${base}/${key}`, {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        keepalive: true
+      }).catch(() => {});
+
+      let canCountUnique = false;
+      try {
+        if (!localStorage.getItem('ft_visited_v1')) {
+          localStorage.setItem('ft_visited_v1', '1');
+          canCountUnique = true;
+        }
+      } catch (_) {}
+      if (canCountUnique) ping('unique-visitors');
+
+      let shouldCountView = true;
+      try {
+        if (sessionStorage.getItem('ft_viewed_v1')) {
+          shouldCountView = false;
+        } else {
+          sessionStorage.setItem('ft_viewed_v1', '1');
+        }
+      } catch (_) {}
+      if (shouldCountView) ping('page-views');
+    })();
   </script>
 </body>
 </html>
