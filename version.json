@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "3.2.1",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.1/Fitness_Tracker_v3.2.1.apk",
+  "versionCode": 8,
+  "versionName": "3.2.2",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.2/Fitness_Tracker_v3.2.2.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "v3.2.1 stability update fixing all 12 reported issues: GPS auto-pause/auto-resume, reduced GPS memory & route copying, boot-safe daily streak reminders, shared uncapped GamificationRepository (no midnight XP drop), safer backup/restore with Room refresh, custom exercise history protection, and optional APK SHA-256 verification.",
-  "publishedAt": "2026-12-28"
+  "changelog": "v3.2.2: Redesigned Train, Cardio, and Body screens with cleaner cards and pills. Added Personal Records trophy screen, shareable Weekly/Monthly recap card, CSV export in Settings, device lock for progress photos, custom barbell weight & plate inventory, live auto-pause indicator on active runs, and oval rest timer pills.",
+  "publishedAt": "2026-12-29"
 }
