@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "3.2.3",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.3/Fitness_Tracker_v3.2.3.apk",
+  "versionCode": 10,
+  "versionName": "3.2.4",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.4/Fitness_Tracker_v3.2.4.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "v3.2.3: Easier progress photo tagging (remembers active angle tab, 1-tap Take photo/Gallery, and Front/Side/Back pills on every photo). Equalized side-by-side card heights across Today, Train, Metrics, Personal Records, and Workout Summary.",
-  "publishedAt": "2026-12-29"
+  "changelog": "v3.2.4: Reworked progress photos (grouped by day, angle dropdown, single '+' add menu, delete icon moved to top-right, modest Done button). Streak calendar now keeps a fixed 6-row height with left/right swipe and a clickable month/year jump picker. Fixed UI layout shifts and font-weight jitter across Plate Calculator, Onboarding, loaders, and tabs.",
+  "publishedAt": "2026-12-30"
 }
