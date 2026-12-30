@@ -4,13 +4,13 @@ Public download website and release feed for **Fitness Tracker** (Android 8.0+, 
 
 - **Download Page:** https://pranavrk-2007.github.io/Fitness_tracker_releases/
 - **Latest APK:** https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/latest
-- **Current Release:** `v3.2.3` (`versionCode 9`)
+- **Current Release:** `v3.2.4` (`versionCode 10`)
 
-## What's New in v3.2.3
+## What's New in v3.2.4
 
-- **Easier progress photos:** 1-tap **Take photo** and **Gallery** buttons that remember your active angle tab instead of always defaulting to **Front**.
-- **Re-tag any photo:** Tap any new or existing progress photo to switch between **Front**, **Side**, and **Back** in 1 tap.
-- **Even card layouts:** Side-by-side stat and quick-action cards across **Today**, **Train**, **Metrics**, **Personal Records**, and **Workout Summary** now match heights cleanly.
+- **Cleaner progress photos:** Grouped by day (`Today`, `Yesterday`, or date) with a compact **All / Front / Side / Back** dropdown, a single **+** menu (**Take photo** / **Choose from gallery**), and an inverted detail view (**Delete** moved to a top-right icon, modest **Done** button at the bottom).
+- **Smoother streak calendar:** Fixed 6-row height so month arrows never jump, swipe left/right to change months, and tap the month/year label to jump straight to any month and year.
+- **No-shift UI polish:** Fixed plate calculator sleeve preview height, reserved onboarding caption and loading-bar heights, and locked font weights on active tabs/chips to eliminate jitter.
 
 ## How This Repo Works
 
