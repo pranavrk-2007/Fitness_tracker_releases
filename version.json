@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "3.2.4",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.4/Fitness_Tracker_v3.2.4.apk",
+  "versionCode": 11,
+  "versionName": "3.2.5",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.5/Fitness_Tracker_v3.2.5.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "v3.2.4: Reworked progress photos (grouped by day, angle dropdown, single '+' add menu, delete icon moved to top-right, modest Done button). Streak calendar now keeps a fixed 6-row height with left/right swipe and a clickable month/year jump picker. Fixed UI layout shifts and font-weight jitter across Plate Calculator, Onboarding, loaders, and tabs.",
+  "changelog": "v3.2.5: Redesigned Plate Calculator with a full symmetric Olympic barbell, calibrated vector plates on both sides, locking collars, and zero vertical shift. Switched cardio pace to min'sec\"/km (min'sec\"/mi) and added live/avg speed in km/hr. Added swipe navigation across Today, Train, Cardio, Body, and Metrics, and routed Start Workout on Today to the Train tab.",
   "publishedAt": "2026-12-30"
 }
