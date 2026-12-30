@@ -4,13 +4,14 @@ Public download website and release feed for **Fitness Tracker** (Android 8.0+, 
 
 - **Download Page:** https://pranavrk-2007.github.io/Fitness_tracker_releases/
 - **Latest APK:** https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/latest
-- **Current Release:** `v3.2.4` (`versionCode 10`)
+- **Current Release:** `v3.2.5` (`versionCode 11`)
 
-## What's New in v3.2.4
+## What's New in v3.2.5
 
-- **Cleaner progress photos:** Grouped by day (`Today`, `Yesterday`, or date) with a compact **All / Front / Side / Back** dropdown, a single **+** menu (**Take photo** / **Choose from gallery**), and an inverted detail view (**Delete** moved to a top-right icon, modest **Done** button at the bottom).
-- **Smoother streak calendar:** Fixed 6-row height so month arrows never jump, swipe left/right to change months, and tap the month/year label to jump straight to any month and year.
-- **No-shift UI polish:** Fixed plate calculator sleeve preview height, reserved onboarding caption and loading-bar heights, and locked font weights on active tabs/chips to eliminate jitter.
+- **New Plate Calculator:** Full symmetric Olympic barbell with metallic vector plates mirrored on both sides, locking collars, and a fixed zero-shift card (no more jumping when switching bars or weights).
+- **Better Cardio Pace & Speed:** Pace is now shown in **`min'sec"/km`** (`min'sec"/mi` imperial), plus live **Speed (`km/hr`)** during runs and **Avg speed (`km/hr`)** on run details.
+- **Swipe Between Tabs:** Swipe left/right smoothly across **Today**, **Train**, **Cardio**, **Body**, and **Metrics**.
+- **Cleaner Navigation:** Tapping **Start Workout** on **Today** now takes you straight to the **Train** tab (matching **Track Run → Cardio**).
 
 ## How This Repo Works
 
