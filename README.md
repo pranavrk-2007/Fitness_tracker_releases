@@ -4,14 +4,14 @@ Public download website and release feed for **Fitness Tracker** (Android 8.0+, 
 
 - **Download Page:** https://pranavrk-2007.github.io/Fitness_tracker_releases/
 - **Latest APK:** https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/latest
-- **Current Release:** `v3.2.5` (`versionCode 11`)
+- **Current Release:** `v3.2.6` (`versionCode 12`)
 
-## What's New in v3.2.5
+## What's New in v3.2.6
 
-- **New Plate Calculator:** Full symmetric Olympic barbell with metallic vector plates mirrored on both sides, locking collars, and a fixed zero-shift card (no more jumping when switching bars or weights).
-- **Better Cardio Pace & Speed:** Pace is now shown in **`min'sec"/km`** (`min'sec"/mi` imperial), plus live **Speed (`km/hr`)** during runs and **Avg speed (`km/hr`)** on run details.
-- **Swipe Between Tabs:** Swipe left/right smoothly across **Today**, **Train**, **Cardio**, **Body**, and **Metrics**.
-- **Cleaner Navigation:** Tapping **Start Workout** on **Today** now takes you straight to the **Train** tab (matching **Track Run → Cardio**).
+- **True Time-Scaled Charts:** Weight, Est. 1RM, and exercise volume graphs now scale the horizontal axis by actual elapsed time so slopes reflect your real pace of progress.
+- **Zero-Filled Missed Weeks:** Weekly strength volume and cardio distance bar charts now show empty weeks accurately so training gaps are clear.
+- **Accurate Partial Splits:** Run pace trend scales by cumulative distance, so a shorter final split isn't stretched.
+- **New Year 2027 Card:** A special one-time greeting card on **January 1, 2027** that shrinks to a colorful **27** corner box (tap to reopen anytime that day) and disappears automatically on **January 2, 2027**.
 
 ## How This Repo Works
 
