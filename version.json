@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "3.2.5",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.5/Fitness_Tracker_v3.2.5.apk",
+  "versionCode": 12,
+  "versionName": "3.2.6",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.6/Fitness_Tracker_v3.2.6.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "v3.2.5: Redesigned Plate Calculator with a full symmetric Olympic barbell, calibrated vector plates on both sides, locking collars, and zero vertical shift. Switched cardio pace to min'sec\"/km (min'sec\"/mi) and added live/avg speed in km/hr. Added swipe navigation across Today, Train, Cardio, Body, and Metrics, and routed Start Workout on Today to the Train tab.",
-  "publishedAt": "2026-12-30"
+  "changelog": "Time-scaled progress charts (weight, Est. 1RM, session volume, and partial cardio splits), zero-filled missed weeks on weekly bar charts, and a special one-time New Year 2027 greeting card that shrinks to a colorful corner box on Jan 1 and hides automatically on Jan 2.",
+  "publishedAt": "2026-12-31"
 }
