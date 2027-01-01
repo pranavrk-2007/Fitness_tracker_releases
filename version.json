@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "3.2.6",
-  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.6/Fitness_Tracker_v3.2.6.apk",
+  "versionCode": 13,
+  "versionName": "3.2.7",
+  "apkUrl": "https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/download/v3.2.7/Fitness_Tracker_v3.2.7.apk",
   "pageUrl": "https://pranavrk-2007.github.io/Fitness_tracker_releases/",
-  "changelog": "Time-scaled progress charts (weight, Est. 1RM, session volume, and partial cardio splits), zero-filled missed weeks on weekly bar charts, and a special one-time New Year 2027 greeting card that shrinks to a colorful corner box on Jan 1 and hides automatically on Jan 2.",
-  "publishedAt": "2026-12-31"
+  "changelog": "Redesigned skippable onboarding (Welcome screen, highlights overview, and weekly cardio goal), tactile recessed sliding toggles for Units and Sun/Moon/System Appearance in Onboarding and Settings, and a full release notes card (tap the update banner text or Changes in Settings). Also uses colors.accentOn on the Settings accent checkmark.",
+  "publishedAt": "2027-01-01"
 }
