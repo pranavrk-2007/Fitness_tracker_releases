@@ -4,14 +4,15 @@ Public download website and release feed for **Fitness Tracker** (Android 8.0+, 
 
 - **Download Page:** https://pranavrk-2007.github.io/Fitness_tracker_releases/
 - **Latest APK:** https://github.com/pranavrk-2007/Fitness_tracker_releases/releases/latest
-- **Current Release:** `v3.2.6` (`versionCode 12`)
+- **Current Release:** `v3.2.7` (`versionCode 13`)
 
-## What's New in v3.2.6
+## What's New in v3.2.7
 
-- **True Time-Scaled Charts:** Weight, Est. 1RM, and exercise volume graphs now scale the horizontal axis by actual elapsed time so slopes reflect your real pace of progress.
-- **Zero-Filled Missed Weeks:** Weekly strength volume and cardio distance bar charts now show empty weeks accurately so training gaps are clear.
-- **Accurate Partial Splits:** Run pace trend scales by cumulative distance, so a shorter final split isn't stretched.
-- **New Year 2027 Card:** A special one-time greeting card on **January 1, 2027** that shrinks to a colorful **27** corner box (tap to reopen anytime that day) and disappears automatically on **January 2, 2027**.
+- **Redesigned Onboarding:** New welcome screen and highlights overview, plus a **Skip** button on every step.
+- **Weekly Cardio Goal Setup:** Onboarding now asks for your weekly **Distance** or **Avg pace** goal (replacing the unused training level step).
+- **Tactile Oval Toggles:** Smooth recessed sliding pill toggles for **Measurement units** (`Metric` / `Imperial`) and **Appearance** (**Sun / Moon / System** icons) in both Onboarding and Settings, plus matching recessed workout-goal circles.
+- **Full Release Notes Card:** Tap the update banner text or hit **Changes** in **Settings → Updates** to read the full changelog and update right from the card.
+- **Theme Consistency:** Fixed the accent color checkmark tint in Settings to use the active theme token.
 
 ## How This Repo Works
 
